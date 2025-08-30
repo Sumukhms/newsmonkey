@@ -1,9 +1,9 @@
 import React from 'react';
 
-export default function Footer() {
+const Footer = () => {
   return (
     <footer className="bg-dark text-light text-center py-3">
-      <p>© 2025 WorldNews. All rights reserved.</p>
+      <p>© {new Date().getFullYear()} WorldNews. All rights reserved.</p>
       <p>
         <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-light">
           GitHub
@@ -16,3 +16,5 @@ export default function Footer() {
     </footer>
   );
 }
+
+export default Footer;
