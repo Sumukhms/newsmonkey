@@ -1,5 +1,6 @@
 import React from 'react';
 
+// No props changes needed here, as the changes are handled in News.jsx
 const NewsItem = ({ title, description, imageUrl, newsUrl, author, date, source }) => {
   return (
     <div className="my-3">
@@ -17,7 +18,7 @@ const NewsItem = ({ title, description, imageUrl, newsUrl, author, date, source 
           <p className="card-text">{description}</p>
           <p className="card-text">
             <small className="text-muted">
-              By {!author ? "Unknown" : author} on {new Date(date).toGMTString()}
+              By {!author ? "Unknown" : author} on {date ? new Date(date).toGMTString() : 'Date unavailable'}
             </small>
           </p>
           <a rel="noreferrer" href={newsUrl} target="_blank" className="btn btn-sm btn-dark">

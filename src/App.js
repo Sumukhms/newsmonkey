@@ -7,17 +7,19 @@ import Footer from './components/Footer';
 
 const App = () => {
   const pageSize = 6;
-  const categories = ["general", "business", "entertainment", "health", "science", "sports", "technology"];
+  // GNews uses "topics" instead of "categories"
+  const topics = ["general", "world", "nation", "business", "technology", "entertainment", "sports", "science", "health"];
 
   return (
     <Router>
       <Navbar />
       <Routes>
-        {categories.map((category) => (
+        {topics.map((topic) => (
           <Route
+            key={topic} // Added key prop to fix React warning
             exact
-            path={category === "general" ? "/" : `/${category}`}
-            element={<News key={category} pageSize={pageSize} country="us" category={category} />}
+            path={topic === "general" ? "/" : `/${topic}`}
+            element={<News pageSize={pageSize} country="us" category={topic} />}
           />
         ))}
       </Routes>
